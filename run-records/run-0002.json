@@ -1,0 +1,76 @@
+{
+  "scenario": "参数变更重新验证",
+  "frozenStep": 48200,
+  "sourceTopologyVersion": "topo-n4-sharded",
+  "targetTopologyVersion": "topo-n6-sharded",
+  "inputCheckpointDigest": "9086ad00",
+  "confirmedShards": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "failedPhases": [],
+  "cancelledSnapshots": [
+    "snap-003"
+  ],
+  "capacity": {
+    "ok": true,
+    "nodes": [
+      {
+        "id": "worker-01",
+        "used": 54,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-02",
+        "used": 60,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-03",
+        "used": 48,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-04",
+        "used": 66,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-05",
+        "used": 42,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-06",
+        "used": 54,
+        "capacity": 96,
+        "ok": true
+      }
+    ]
+  },
+  "stateSummary": {
+    "tensorGB": 108,
+    "optimizerGB": 216,
+    "totalGB": 324,
+    "shardCount": 6
+  },
+  "recovery": {
+    "ok": true,
+    "step": 48200,
+    "checked": 6,
+    "matched": 6
+  },
+  "notes": [
+    "工作节点 4 → 6，容量、状态摘要与恢复结论已按新拓扑重新验证"
+  ],
+  "runId": "run-0002"
+}

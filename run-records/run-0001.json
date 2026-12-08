@@ -1,0 +1,69 @@
+{
+  "scenario": "A:生成中途训练步变化 + B:取消快照",
+  "frozenStep": 48200,
+  "sourceTopologyVersion": "topo-n4-sharded",
+  "targetTopologyVersion": "topo-n4-sharded",
+  "inputCheckpointDigest": "9086ad00",
+  "confirmedShards": [
+    "S0",
+    "S4",
+    "S1",
+    "S5",
+    "S2",
+    "S3"
+  ],
+  "failedPhases": [
+    "snap-002:write-shards — refused to mix state from step 48205 into snapshot frozen at step 48203",
+    "snap-003:capture-optimizer — operator abort during write-shards"
+  ],
+  "cancelledSnapshots": [
+    "snap-003"
+  ],
+  "capacity": {
+    "ok": false,
+    "nodes": [
+      {
+        "id": "worker-01",
+        "used": 96,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-02",
+        "used": 114,
+        "capacity": 96,
+        "ok": false
+      },
+      {
+        "id": "worker-03",
+        "used": 48,
+        "capacity": 96,
+        "ok": true
+      },
+      {
+        "id": "worker-04",
+        "used": 66,
+        "capacity": 96,
+        "ok": true
+      }
+    ]
+  },
+  "stateSummary": {
+    "tensorGB": 108,
+    "optimizerGB": 216,
+    "totalGB": 324,
+    "shardCount": 6
+  },
+  "recovery": {
+    "ok": true,
+    "step": 48200,
+    "checked": 6,
+    "matched": 6
+  },
+  "notes": [
+    "训练步在快照生成期间 48200 → 48205，清单仍冻结于 step 48200",
+    "探针快照 snap-002 混入新状态被拒绝（status=failed）",
+    "已取消快照 snap-003 未进入迁移计划"
+  ],
+  "runId": "run-0001"
+}
